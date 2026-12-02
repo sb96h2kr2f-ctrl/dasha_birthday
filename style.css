@@ -1,0 +1,1691 @@
+
+/* ОСНОВА */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #d8cbb1;
+    color: #536348;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+}
+
+/* СКРЫТИЕ ЭЛЕМЕНТОВ */
+
+.hidden {
+    display: none !important;
+}
+
+/* ОБЛОЖКА */
+
+.cover-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.cover-card {
+    background: #536348;
+    color: #f7f1e5;
+    width: 100%;
+    max-width: 470px;
+    min-height: 550px;
+    padding: 60px 30px;
+    border: 8px double #bca77e;
+    box-shadow: 12px 15px 30px #655b493d;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 25px;
+    position: relative;
+}
+
+.cover-card::before {
+    content: "✿";
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    font-size: 30px;
+    color: #d6c6a5;
+}
+
+.cover-card::after {
+    content: "✿";
+    position: absolute;
+    bottom: 20px;
+    right: 25px;
+    font-size: 30px;
+    color: #d6c6a5;
+}
+
+.cover-small {
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+.cover-card h1 {
+    font-size: 55px;
+    font-weight: normal;
+}
+
+.cover-subtitle {
+    font-style: italic;
+    color: #ded2b8;
+}
+
+.open-button,
+.close-button {
+    padding: 13px 25px;
+    border: 1px solid #bca77e;
+    background: #e9dfc8;
+    color: #536348;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.open-button:hover,
+.close-button:hover {
+    background: #c9b99b;
+    transform: translateY(-3px);
+}
+
+/* ЭКРАН КНИГИ */
+
+.book-screen {
+    min-height: 100vh;
+    padding: 45px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.book {
+    position: relative;
+    display: flex;
+    width: min(900px, 90vw);
+    height: min(600px, 65vw);
+    min-height: 390px;
+    perspective: 2000px;
+    filter: drop-shadow(8px 12px 15px #55452d45);
+}
+
+/* СТРАНИЦЫ */
+
+.left-page,
+.page {
+    background: #f7f1e5;
+    background-image:
+        radial-gradient(#cbbd9e30 0.8px, transparent 0.8px);
+    background-size: 7px 7px;
+    border: 1px solid #c9b99b;
+    position: relative;
+    overflow: hidden;
+}
+
+.left-page {
+    width: 50%;
+    height: 100%;
+    border-radius: 5px 0 0 5px;
+    box-shadow: inset -12px 0 20px #8976571c;
+}
+
+.sheet {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    left: 50%;
+    top: 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1s ease-in-out;
+}
+
+.sheet.flipped {
+    transform: rotateY(-180deg);
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.page.front {
+    border-radius: 0 5px 5px 0;
+    box-shadow: inset 12px 0 20px #8976571c;
+}
+
+.page.back {
+    transform: rotateY(180deg);
+    border-radius: 5px 0 0 5px;
+    box-shadow: inset -12px 0 20px #8976571c;
+}
+
+/* СОДЕРЖАНИЕ */
+
+.page-content {
+    max-width: 100%;
+    line-height: 1.8;
+}
+
+.page-content h2 {
+    font-size: clamp(20px, 3vw, 32px);
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.page-content p {
+    color: #75664e;
+    font-size: clamp(13px, 1.5vw, 17px);
+    margin-bottom: 15px;
+}
+
+.handwriting {
+    font-style: italic;
+    font-size: 25px !important;
+    color: #947653 !important;
+}
+
+.decoration {
+    font-size: 45px !important;
+}
+
+.page-number {
+    position: absolute;
+    bottom: 15px;
+    font-size: 12px;
+    color: #947653;
+}
+
+/* КНОПКИ ПЕРЕЛИСТЫВАНИЯ */
+
+.page-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 65px;
+    background: #536348;
+    color: #f7f1e5;
+    border: none;
+    font-size: 35px;
+    cursor: pointer;
+    z-index: 20;
+    transition: 0.2s;
+}
+
+.page-control:hover {
+    background: #947653;
+}
+
+.page-control:disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+
+.previous {
+    left: -50px;
+}
+
+.next {
+    right: -50px;
+}
+
+.book-hint {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #75664e;
+    font-style: italic;
+}
+
+.close-button {
+    margin-top: 25px;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 600px) {
+    .book {
+        width: 94vw;
+        height: 65vh;
+        min-height: 350px;
+    }
+
+    .page {
+        padding: 15px;
+    }
+
+    .previous {
+        left: -8px;
+    }
+
+    .next {
+        right: -8px;
+    }
+
+    .page-control {
+        width: 30px;
+        height: 48px;
+        font-size: 27px;
+    }
+
+    .book-screen {
+        padding: 25px 10px;
+    }
+}
+/* ОБЪЁМ КНИГИ */
+
+.book {
+    filter: none;
+    border-radius: 6px;
+    box-shadow:
+        0 4px 0 #c6b89b,
+        0 7px 0 #e0d3b9,
+        0 10px 0 #947653,
+        0 18px 35px #55452d40;
+}
+
+/* КРАЙНИЕ СТРАНИЦЫ */
+
+.left-page,
+.right-page {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: #f7f1e5;
+    border: 1px solid #c9b99b;
+}
+
+.left-page {
+    left: 0;
+    border-radius: 6px 0 0 6px;
+}
+
+.right-page {
+    right: 0;
+    border-radius: 0 6px 6px 0;
+}
+
+/* ТЕНИ НА БУМАГЕ */
+
+.left-page,
+.page.back {
+    background: linear-gradient(
+        to left,
+        #c7b89c 0%,
+        #eee4cf 5%,
+        #f7f1e5 16%
+    );
+}
+
+.right-page,
+.page.front {
+    background: linear-gradient(
+        to right,
+        #c7b89c 0%,
+        #eee4cf 5%,
+        #f7f1e5 16%
+    );
+}
+
+/* НОМЕРА СТРАНИЦ */
+
+.page-number {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* УГОЛКИ ДЛЯ ПЕРЕЛИСТЫВАНИЯ */
+
+.page-control {
+    top: auto;
+    bottom: 0;
+    transform: none;
+    width: 55px;
+    height: 55px;
+    background: #d3c3a2;
+    color: #536348;
+    z-index: 30;
+}
+
+.next {
+    right: 0;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    padding-left: 17px;
+    padding-top: 17px;
+}
+
+.previous {
+    left: 0;
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+    padding-right: 17px;
+    padding-top: 17px;
+}
+
+.page-control:hover {
+    background: #b7a17c;
+}
+
+.page-control:disabled {
+    visibility: hidden;
+}
+
+/* АНИМАЦИЯ ОТКРЫТИЯ */
+
+.book-screen:not(.hidden) .book {
+    animation: bookAppear 0.7s ease-out;
+}
+
+@keyframes bookAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНА */
+
+@media (max-width: 600px) {
+    .left-page,
+    .right-page {
+        padding: 15px;
+    }
+
+    .page-control {
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+    }
+
+    .next {
+        padding: 10px 0 0 10px;
+    }
+
+    .previous {
+        padding: 10px 10px 0 0;
+    }
+}
+/* ТВЁРДАЯ ОБЛОЖКА ЖУРНАЛА */
+
+.book {
+    background: #536348;
+    outline: 9px solid #536348;
+    border-radius: 4px;
+
+    box-shadow:
+        0 4px 0 #c6b89b,
+        0 7px 0 #ded0b5,
+        0 12px 0 9px #3d4b34,
+        12px 25px 40px 10px rgba(50, 40, 25, 0.25);
+}
+
+/* ПОСЛЕДНЯЯ ПРАВАЯ СТРАНИЦА */
+
+.right-page {
+    z-index: 0;
+    background: linear-gradient(
+        to right,
+        #c7b89c 0%,
+        #e9dfc8 7%,
+        #f2e8d5 20%
+    );
+
+    box-shadow:
+        inset 10px 0 20px rgba(70, 50, 30, 0.12);
+}
+
+/* БОЛЕЕ ВЫРАЗИТЕЛЬНЫЙ ФОН */
+
+body {
+    background: #cbbda3;
+}
+/* ВИДЕОПОЗДРАВЛЕНИЕ */
+
+.video-frame {
+    width: 100%;
+    padding: 8px;
+    background: #e9dfc8;
+    border: 1px solid #947653;
+    box-shadow: 3px 4px 8px #00000020;
+    transform: rotate(-2deg);
+    margin: 20px auto;
+}
+
+.video-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #536348;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-placeholder span {
+    font-size: 40px;
+    color: #f7f1e5;
+}
+
+.video-placeholder p {
+    color: #f7f1e5;
+    margin: 8px 0;
+}
+
+.birthday-video {
+    display: block;
+    width: 100%;
+    max-height: 45vh;
+    background: #222;
+}
+
+.video-caption {
+    font-style: italic;
+    text-align: center;
+    margin-top: 15px;
+}
+/* НОВАЯ МЕХАНИКА КНИГИ */
+
+.book-screen {
+    overflow-x: clip;
+}
+
+.book {
+    background: transparent;
+    outline: none;
+    box-shadow: none;
+
+    transition: transform 1s ease-in-out;
+}
+
+/* ОТКЛЮЧАЕМ СТАРУЮ АНИМАЦИЮ ПОЯВЛЕНИЯ */
+
+.book-screen:not(.hidden) .book {
+    animation: none;
+}
+
+/* ПОЛОЖЕНИЕ ЗАКРЫТОЙ КНИГИ */
+
+.book.closed-front {
+    transform: translateX(-25%);
+}
+
+.book.closed-back {
+    transform: translateX(25%);
+}
+
+/* ВНЕШНИЙ ВИД ОБЛОЖЕК */
+
+.page.cover-face {
+    background: #536348;
+    color: #f7f1e5;
+
+    border: 7px double #bca77e;
+    border-radius: 4px;
+
+    box-shadow:
+        inset 0 0 25px #26351f50,
+        3px 4px 0 #394831,
+        6px 10px 20px #00000030;
+}
+
+/* КОРЕШОК ПЕРЕДНЕЙ ОБЛОЖКИ */
+
+#frontCover .cover-face {
+    background: linear-gradient(
+        to right,
+        #394831 0%,
+        #536348 6%
+    );
+}
+
+/* КОРЕШОК ЗАДНЕЙ ОБЛОЖКИ */
+
+#backCover .cover-face {
+    background: linear-gradient(
+        to left,
+        #394831 0%,
+        #536348 6%
+    );
+}
+
+/* ТЕКСТ НА ОБЛОЖКЕ */
+
+.cover-content {
+    width: 100%;
+    text-align: center;
+}
+
+.cover-content h1 {
+    font-size: clamp(24px, 4vw, 55px);
+    font-weight: normal;
+    margin: 25px 0;
+}
+
+.cover-content h2 {
+    font-size: clamp(19px, 3vw, 32px);
+    font-weight: normal;
+}
+
+.cover-content p {
+    color: #ded2b8;
+    font-style: italic;
+    margin: 20px 0;
+}
+
+.cover-content .cover-small {
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* ВНУТРЕННИЕ СТОРОНЫ ОБЛОЖЕК */
+
+.page.inside-cover {
+    border: 6px solid #536348;
+}
+
+/* УГОЛКИ */
+
+.page-control {
+    z-index: 100;
+}
+
+.book.closed-front .next,
+.book.closed-back .previous {
+    background: #bca77e;
+    color: #394831;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 600px) {
+
+    .page.cover-face {
+        padding: 12px;
+        border-width: 4px;
+    }
+
+    .cover-content h1 {
+        font-size: 25px;
+    }
+
+    .cover-content p {
+        font-size: 12px;
+    }
+
+}
+/* РАЗМЕР ТВЁРДОЙ ОБЛОЖКИ */
+
+#frontCover .page,
+#backCover .page {
+    width: calc(100% + 10px);
+    height: calc(100% + 20px);
+    top: -10px;
+    left: 0;
+    border-radius: 5px;
+}
+
+/* ВНУТРЕННЯЯ СТОРОНА ОБЛОЖКИ */
+
+.page.inside-cover {
+    border: 8px solid #536348;
+
+    box-shadow:
+        0 4px 0 #394831,
+        4px 8px 15px rgba(50, 40, 25, 0.25);
+}
+
+/* ТОЛЩИНА ВНЕШНЕЙ ОБЛОЖКИ */
+
+.page.cover-face {
+    box-shadow:
+        inset 0 0 25px #26351f50,
+        0 4px 0 #394831,
+        4px 8px 15px rgba(50, 40, 25, 0.25);
+}
+
+/* ТЕНИ МЕЖДУ БУМАЖНЫМИ СТРАНИЦАМИ */
+
+.page.front:not(.cover-face):not(.inside-cover) {
+    box-shadow:
+        inset 12px 0 20px #89765730,
+        2px 3px 4px #55452d30;
+}
+
+.page.back:not(.cover-face):not(.inside-cover) {
+    box-shadow:
+        inset -12px 0 20px #89765730,
+        -2px 3px 4px #55452d30;
+}
+/* ИСПРАВЛЕНИЕ КОРЕШКА КНИГИ */
+
+/* Внутренняя сторона передней обложки */
+
+#frontCover .inside-cover {
+    border-right: none;
+
+    box-shadow:
+        inset -12px 0 20px #89765730;
+}
+
+/* Внутренняя сторона задней обложки */
+
+#backCover .inside-cover {
+    border-left: none;
+
+    box-shadow:
+        inset 12px 0 20px #89765730;
+}
+/* ИСПРАВЛЕНИЕ ПРОПОРЦИЙ НА ТЕЛЕФОНЕ */
+
+@media (max-width: 600px) {
+
+    .book-screen {
+        min-height: 100svh;
+        padding: 20px 10px;
+    }
+
+    /* Пропорции раскрытой книги */
+
+    .book {
+        width: 92vw;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 3 / 2;
+        flex-shrink: 0;
+    }
+
+    /* Увеличение закрытой книги */
+
+    .book.closed-front {
+        transform: scale(1.45) translateX(-25%);
+    }
+
+    .book.closed-back {
+        transform: scale(1.45) translateX(25%);
+    }
+
+    /* Отступы внутри страниц */
+
+    .page {
+        padding: 12px;
+    }
+
+    /* Размеры текста */
+
+    .page-content {
+        line-height: 1.35;
+    }
+
+    .page-content h2 {
+        font-size: 17px;
+        margin-bottom: 10px;
+    }
+
+    .page-content p {
+        font-size: 12px;
+        margin-bottom: 7px;
+    }
+
+    .handwriting {
+        font-size: 17px !important;
+    }
+
+    .decoration {
+        font-size: 25px !important;
+    }
+
+    /* Обложка */
+
+    .cover-content h1 {
+        font-size: 23px;
+        margin: 15px 0;
+    }
+
+    .cover-content p {
+        font-size: 11px;
+        margin: 10px 0;
+    }
+
+    /* Видеопоздравление */
+
+    .video-frame {
+        margin: 8px auto;
+        padding: 4px;
+    }
+
+    .video-placeholder span {
+        font-size: 22px;
+    }
+
+    .video-caption {
+        margin-top: 8px;
+    }
+
+    /* Номера страниц */
+
+    .page-number {
+        bottom: 8px;
+        font-size: 10px;
+    }
+
+}
+/* КОНВЕРТ ИЗ КРАФТОВОЙ БУМАГИ */
+
+.envelope-scene {
+    width: 100%;
+    max-width: 290px;
+    text-align: center;
+}
+
+.envelope-scene .cover-small {
+    color: #e9dfc8;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 0 0 12px;
+}
+
+/* Размер и положение конверта */
+
+.kraft-envelope {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.6 / 1;
+    margin: 52% auto 0;
+    cursor: pointer;
+    perspective: 1000px;
+    isolation: isolate;
+}
+
+/* Задняя стенка */
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #b38b60;
+    border-radius: 2px;
+    box-shadow: 3px 6px 12px #00000035;
+    z-index: 0;
+}
+
+/* Бумажное письмо */
+
+.envelope-letter {
+    position: absolute;
+    left: 7%;
+    bottom: 6%;
+    width: 86%;
+    height: 86%;
+    z-index: 2;
+
+    transform: translateY(0);
+    transition: transform 0.55s ease;
+}
+
+.letter-paper {
+    width: 100%;
+    height: 100%;
+    background: #f5ecd9;
+    color: #604d38;
+
+    padding: 12px;
+    border: 1px solid #d5c2a0;
+    box-shadow: 0 2px 6px #00000025;
+
+    text-align: left;
+    line-height: 1.4;
+    overflow: auto;
+}
+
+.letter-paper h3 {
+    font-size: 17px;
+    font-weight: normal;
+    margin: 5px 0;
+}
+
+.letter-paper p {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.letter-mini {
+    font-style: italic;
+}
+
+.letter-sign {
+    font-style: italic;
+    text-align: right;
+}
+
+/* Передний карман конверта */
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #c39b6d;
+
+    clip-path: polygon(
+        0 0,
+        50% 55%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    z-index: 3;
+}
+
+/* Нижний бумажный сгиб */
+
+.envelope-front::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        #cba578,
+        #d4b28a
+    );
+
+    clip-path: polygon(
+        0 100%,
+        50% 39%,
+        100% 100%
+    );
+}
+
+/* Верхний клапан */
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55%;
+
+    background: linear-gradient(
+        #d0ad82,
+        #bc9364
+    );
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
+
+    transform-origin: top center;
+    transform: rotateX(0deg);
+
+    z-index: 4;
+
+    transition:
+        transform 0.45s ease 0.55s,
+        z-index 0s 0.55s;
+}
+
+/* Лёгкая текстура крафтовой бумаги */
+
+.envelope-front::after,
+.envelope-flap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image: radial-gradient(
+        #67472540 0.5px,
+        transparent 0.8px
+    );
+
+    background-size: 4px 5px;
+    pointer-events: none;
+    opacity: 0.35;
+}
+
+/* Сначала открывается клапан */
+
+.kraft-envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+
+    transition:
+        transform 0.45s ease,
+        z-index 0s 0.23s;
+}
+
+/* Затем выезжает письмо */
+
+.kraft-envelope.open .envelope-letter {
+    transform: translateY(-96%);
+    transition: transform 0.65s ease 0.45s;
+}
+
+/* Подсказка под конвертом */
+
+.envelope-hint {
+    margin-top: 14px;
+    color: #e9dfc8;
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 600px) {
+
+    .envelope-scene .cover-small {
+        font-size: 9px;
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+    }
+
+    .letter-paper {
+        padding: 5px;
+    }
+
+    .letter-paper h3 {
+        font-size: 12px;
+        margin: 3px 0;
+    }
+
+    .letter-paper p {
+        font-size: 9px;
+        margin-bottom: 3px;
+    }
+
+    .envelope-hint {
+        font-size: 9px;
+        margin-top: 6px;
+    }
+}
+/* СВЕТОТЕНЬ КРАФТОВОГО КОНВЕРТА */
+
+/* Внутренняя сторона конверта */
+
+.envelope-back {
+    background: linear-gradient(
+        145deg,
+        #a68055,
+        #89613e
+    );
+
+    box-shadow:
+        2px 3px 4px #00000030,
+        6px 10px 18px #00000035,
+        inset 0 3px 6px #00000025;
+}
+
+/* Боковые сгибы бумаги */
+
+.envelope-front {
+    background: linear-gradient(
+        115deg,
+        #d1af82 0%,
+        #c19b6c 48%,
+        #ae8659 52%,
+        #bc9669 100%
+    );
+}
+
+/* Нижний сгиб */
+
+.envelope-front::before {
+    background: linear-gradient(
+        155deg,
+        #dfbe93 0%,
+        #d0ab7c 45%,
+        #b58d60 100%
+    );
+}
+
+/* Верхний клапан */
+
+.envelope-flap {
+    background: #987044;
+}
+
+.envelope-flap::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 98%
+    );
+
+    background: linear-gradient(
+        160deg,
+        #ddbc90 0%,
+        #cba578 55%,
+        #b28a5d 100%
+    );
+}
+
+/* Внутренняя сторона открытого клапана */
+
+.kraft-envelope.open .envelope-flap::before {
+    background: linear-gradient(
+        160deg,
+        #bd9667,
+        #a77e51
+    );
+}
+
+/* Фактура крафтовой бумаги */
+
+.envelope-front::after,
+.envelope-flap::after {
+    background-image:
+        radial-gradient(
+            #60432650 0.4px,
+            transparent 0.8px
+        ),
+        radial-gradient(
+            #ffffff45 0.4px,
+            transparent 0.8px
+        );
+
+    background-size: 3px 5px, 5px 3px;
+    opacity: 0.45;
+}
+
+/* Объём бумажного письма */
+
+.letter-paper {
+    background: linear-gradient(
+        145deg,
+        #faf3e4,
+        #eee3cc
+    );
+
+    border: 1px solid #cbb99b;
+
+    box-shadow:
+        2px 3px 5px #00000025,
+        4px 7px 12px #00000020;
+}
+/* СТАБИЛИЗАЦИЯ ПРИ ПЕРЕЛИСТЫВАНИИ */
+
+html {
+    scrollbar-gutter: stable;
+    overflow-x: clip;
+}
+
+body {
+    overflow-x: clip;
+}
+
+.book-screen {
+    width: 100%;
+    overflow: clip;
+}
+
+.book {
+    flex-shrink: 0;
+    perspective-origin: center center;
+}
+/* МОЙ АВТОРСКИЙ ШРИФТ */
+
+@font-face {
+    font-family: "MyHandwriting";
+    src: url("fonts/handwriting.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+.handwritten {
+    font-family: "MyHandwriting", cursive;
+    font-weight: normal;
+    font-style: normal;
+    color: #40563b;
+}
+/* =================================
+   ИНДИВИДУАЛЬНОЕ ОФОРМЛЕНИЕ КНИГИ
+   ================================= */
+
+.scrap-layout {
+    position: absolute;
+    inset: 5% 7% 7%;
+    container-type: inline-size;
+}
+
+
+/* =================================
+   ОБЛОЖКА
+   ================================= */
+
+.cover-author {
+    position: absolute;
+    top: 3%;
+    left: 0;
+    width: 100%;
+
+    color: #e9dfc8;
+    font-size: clamp(12px, 8cqw, 34px);
+    text-align: center;
+}
+
+
+/* ЗАГОЛОВОК ИЗ БУКВ */
+
+.cutout-title {
+    position: absolute;
+
+    top: 20%;
+    left: 0;
+
+    width: 100%;
+    height: 43%;
+
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 5%;
+}
+
+.letter-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1%;
+    min-height: 0;
+}
+
+.letter-row img {
+    width: 11.5%;
+    max-height: 100%;
+    object-fit: contain;
+
+    filter: drop-shadow(2px 3px 1px #00000040);
+}
+
+.letter-row:first-child img,
+.letter-row:last-child img {
+    width: 16%;
+}
+
+.letter-row .word-space {
+    margin-right: 5%;
+}
+
+/* НЕРОВНОЕ РАСПОЛОЖЕНИЕ БУКВ */
+
+.letter-row img:nth-child(4n + 1) {
+    transform: rotate(-7deg);
+}
+
+.letter-row img:nth-child(4n + 2) {
+    transform: rotate(5deg);
+}
+
+.letter-row img:nth-child(4n + 3) {
+    transform: rotate(-3deg);
+}
+
+.letter-row img:nth-child(4n + 4) {
+    transform: rotate(8deg);
+}
+
+
+/* =================================
+   УНИВЕРСАЛЬНЫЕ СТИКЕРЫ
+   ================================= */
+
+.scrap-sticker {
+    position: absolute;
+
+    left: var(--x, 0%);
+    top: var(--y, 0%);
+    width: var(--w, 25%);
+
+    height: auto;
+    max-height: 50%;
+    object-fit: contain;
+
+    transform: rotate(var(--r, 0deg));
+
+    filter: drop-shadow(2px 3px 2px #00000035);
+
+    pointer-events: none;
+    user-select: none;
+}
+
+
+/* =================================
+   СКОТЧ
+   ================================= */
+
+.tape {
+    position: absolute;
+
+    width: 25%;
+    height: 9%;
+
+    background: linear-gradient(
+        110deg,
+        #cbb88cbb,
+        #ead8a9cc,
+        #bfa979aa
+    );
+
+    box-shadow: 0 1px 2px #00000015;
+
+    clip-path: polygon(
+        2% 0,
+        98% 0,
+        96% 25%,
+        100% 50%,
+        97% 75%,
+        99% 100%,
+        1% 100%,
+        3% 75%,
+        0 50%,
+        3% 25%
+    );
+
+    z-index: 4;
+    pointer-events: none;
+}
+
+.tape-tl {
+    top: 0;
+    left: -5%;
+    transform: rotate(-35deg);
+}
+
+.tape-tr {
+    top: 0;
+    right: -5%;
+    transform: rotate(35deg);
+}
+
+.tape-bl {
+    bottom: 0;
+    left: -5%;
+    transform: rotate(35deg);
+}
+
+.tape-br {
+    bottom: 0;
+    right: -5%;
+    transform: rotate(-35deg);
+}
+
+
+/* =================================
+   СТРАНИЦА СО СТИХОМ
+   ================================= */
+
+.poem-card {
+    position: absolute;
+    inset: 5% 2%;
+
+    background:
+        url("images/backgrounds/notebook.jpeg")
+        center / 100% 100% no-repeat;
+
+    box-shadow: 3px 5px 8px #00000025;
+
+    transform: rotate(-2deg);
+}
+
+.poem-text {
+    position: absolute;
+    inset: 10% 7% 8% 10%;
+
+    font-size: clamp(8px, 5.3cqw, 23px);
+    line-height: 1.25;
+
+    text-align: left;
+    color: #344a39;
+
+    overflow: auto;
+}
+
+.poem-text p {
+    margin: 0 0 0.3em;
+}
+
+
+/* =================================
+   ВИДЕО НА СКОТЧЕ
+   ================================= */
+
+.taped-video {
+    position: absolute;
+
+    top: 28%;
+    left: 2%;
+    width: 96%;
+
+    aspect-ratio: 16 / 9;
+
+    padding: 2%;
+
+    background: #fffaf0;
+
+    box-shadow: 3px 5px 9px #00000030;
+
+    transform: rotate(-2deg);
+}
+
+.taped-video .birthday-video {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-height: none;
+
+    object-fit: contain;
+
+    background: #181818;
+}
+
+.taped-video .tape {
+    height: 14%;
+}
+
+
+/* =================================
+   ДОСЬЕ
+   ================================= */
+
+.dossier-card {
+    position: absolute;
+
+    inset: 4% 3%;
+
+    transform: rotate(-2deg);
+}
+
+.dossier-card img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    filter: drop-shadow(3px 4px 4px #00000025);
+}
+
+
+/* =================================
+   ВОСПОМИНАНИЯ
+   ================================= */
+
+.memory-grid {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 5%;
+}
+
+.memory-item {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+
+    min-height: 0;
+    padding: 3%;
+
+    background: #fffaf0;
+
+    box-shadow: 2px 4px 5px #00000025;
+
+    transform: rotate(var(--r, 0deg));
+}
+
+.memory-item img {
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+
+    object-fit: contain;
+}
+
+.memory-item figcaption {
+    padding-top: 3%;
+
+    font-size: clamp(8px, 5cqw, 21px);
+    line-height: 1.2;
+    text-align: center;
+
+    max-height: 3.6em;
+    overflow: auto;
+}
+
+.memory-right {
+    grid-template-rows:
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        auto;
+}
+
+.friendship-note {
+    font-size: clamp(8px, 5cqw, 21px);
+    line-height: 1.25;
+
+    padding: 2%;
+    text-align: center;
+
+    max-height: 5em;
+    overflow: auto;
+}
+
+
+/* =================================
+   КОНВЕРТ НА ЗАДНЕЙ ОБЛОЖКЕ
+   ================================= */
+
+.envelope-scene {
+    position: absolute;
+    inset: 5% 7% 7%;
+
+    width: auto;
+    max-width: none;
+
+    container-type: inline-size;
+}
+
+.kraft-envelope {
+    position: absolute;
+
+    bottom: 12%;
+    left: 50%;
+
+    width: 65%;
+    max-width: 250px;
+
+    margin: 0;
+
+    transform: translateX(-50%);
+}
+
+
+/* ФОТО ПИСЬМА ИЗ ХОГВАРТСА */
+
+.envelope-letter {
+    left: 7%;
+    bottom: 6%;
+
+    width: 86%;
+    height: 165%;
+
+    transform: translateY(45%);
+    clip-path: inset(0 0 45% 0);
+
+    transition:
+        transform 0.65s ease,
+        clip-path 0.65s ease;
+}
+
+.hogwarts-letter {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    filter: drop-shadow(2px 3px 3px #00000035);
+}
+
+
+/* ВЫЕЗЖАЮЩЕЕ ПИСЬМО */
+
+.kraft-envelope.open .envelope-letter {
+    transform: translateY(-53%);
+
+    clip-path: inset(0);
+
+    transition:
+        transform 0.65s ease 0.45s,
+        clip-path 0.65s ease 0.45s;
+}
+
+
+/* КЛАПАН С ПЕЧАТЬЮ */
+
+.envelope-flap {
+    background: transparent;
+
+    clip-path: none;
+
+    filter: drop-shadow(0 2px 1px #00000025);
+}
+
+.envelope-flap::after {
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.wax-seal {
+    position: absolute;
+
+    left: 50%;
+    top: 63%;
+
+    width: 26%;
+    aspect-ratio: 1 / 1;
+
+    object-fit: contain;
+    border-radius: 50%;
+
+    transform: translateX(-50%);
+
+    filter: drop-shadow(1px 2px 2px #00000035);
+
+    z-index: 6;
+}
+
+/* ПЕЧАТЬ ОТКРЫВАЕТСЯ ВМЕСТЕ С КЛАПАНОМ */
+
+.kraft-envelope.open .wax-seal {
+    visibility: hidden;
+    transition: visibility 0s 0.23s;
+}
+
+
+/* АДРЕС ЗЕЛЁНЫМИ ЧЕРНИЛАМИ */
+
+.postal-address {
+    position: absolute;
+
+    bottom: 5%;
+    left: 8%;
+    width: 84%;
+
+    font-size: clamp(7px, 4.5cqw, 19px);
+    line-height: 1.1;
+
+    color: #365235;
+
+    text-align: left;
+
+    z-index: 3;
+}
+
+.postal-address p {
+    margin: 0;
+}
+
+
+/* =================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ ДЕКОРА
+   ================================= */
+
+@media (max-width: 600px) {
+
+    .scrap-layout {
+        inset: 5% 7% 8%;
+    }
+
+    .scrap-sticker {
+        filter: drop-shadow(1px 2px 1px #00000025);
+    }
+
+    .poem-card,
+    .dossier-card,
+    .memory-item {
+        box-shadow: 1px 2px 3px #00000020;
+    }
+
+}
+/* ФИНАЛЬНОЕ ПОСЛАНИЕ НА ЗАДНЕЙ ОБЛОЖКЕ */
+
+.back-message {
+    position: absolute;
+
+    top: 23%;
+    left: 3%;
+    width: 94%;
+
+    font-family: "MyHandwriting", cursive;
+    font-size: clamp(16px, 10cqw, 42px);
+    line-height: 1.15;
+
+    color: #f7f1e5;
+    text-align: center;
+
+    transform: rotate(-2deg);
+    transition: opacity 0.4s ease;
+}
+
+/* Освобождаем место для выезжающего письма */
+
+.envelope-scene:has(.kraft-envelope.open) .back-message {
+    opacity: 0;
+    pointer-events: none;
+}
